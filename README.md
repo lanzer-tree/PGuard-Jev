@@ -12,7 +12,7 @@ dataset are handled uniformly: **choice** (pick one), **noul** (yes/no), **score
 - Backbone: **Qwen/Qwen3.5-4B** (frozen, feature extractor only)
 - Probe head: **86M trainable parameters** (1.9% of the full model)
 - Training data: **ZefanCai/Open-Jev-v1.1** (147,139 training rows)
-- Hardware: a single NVIDIA H20 (96GB+ recommended; peak usage ~123GB at batch 32 / 2048 tokens)
+- Hardware: a single GPU(96GB+ recommended; peak usage ~123GB at batch 32 / 2048 tokens)
 
 This is an independent probe implementation inspired by PGuard and Open-Jev. It is **not** the
 official Open-Jev model (which adapts the backbone with LoRA); the backbone here stays frozen.
@@ -139,7 +139,7 @@ and accept env overrides `MODEL_PATH`, `PREPARED_DIR`, `RUNS_DIR`, `PYTHON`.
 bash scripts/train_slot_subset.sh      # design A: kind-specific slot heads
 bash scripts/train_option_subset.sh    # design B: per-option markers + shared binary head
 
-# Full training of the final model (design B, 147k rows, 2 epochs, ~3.7 h on one H20)
+# Full training of the final model (design B)
 bash scripts/train_full_option.sh
 ```
 

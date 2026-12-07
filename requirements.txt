@@ -1,22 +1,9 @@
-# Core training / inference stack
-# Tested combination: torch 2.10.0+cu131, transformers 5.5.4, datasets 4.2.0,
-# numpy 2.2.6, scipy 1.17.0, flash-linear-attention 0.6.1, flash-attn 2.8.4
-# on a single NVIDIA H20 (Hopper). transformers>=5.6.2 is the floor declared
-# by flash-linear-attention 0.6.1; the code also runs on 5.5.4.
 torch>=2.10.0
 transformers>=5.6.2
 datasets>=4.0.0
 numpy>=2.0.0
 scipy>=1.14.0
-
-# Qwen3.5 linear-attention acceleration (24 of 32 layers); without it the
-# backbone falls back to a slower torch implementation.
 flash-linear-attention>=0.6.1
-
-# Optional but recommended: flash attention for the 8 full-attention layers.
-# The code falls back to sdpa when flash-attn is unavailable.
 flash-attn>=2.8.0
-
-# Download helpers (scripts/download_model.py, scripts/download_dataset.py)
 huggingface_hub>=0.34.0
 modelscope>=1.20.0
